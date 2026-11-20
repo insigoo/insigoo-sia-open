@@ -1,0 +1,11 @@
+# 本地凭据与备份文件不入库
+.env
+.env.*
+!.env.example
+*.bak
+*.log
+
+# 运行产物
+__pycache__/
+*.pyc
+.DS_Store
