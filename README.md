@@ -6,7 +6,7 @@
 > D 线是"信用底座"——把钱给这个主体值不值得？
 
 **版本**：v3.2.1（2026-11-09） ｜ **许可**：MIT ｜ **作者**：insigoo（因思阁 · 广州市因思阁咨询有限公司）  
-**仓库**：github.com/ericyueric/insigoo-sia-open ｜ **联系**：<insigoo@insigoo.cn>  
+**仓库**：github.com/insigoo/insigoo-sia-open ｜ **联系**：<insigoo@insigoo.cn>  
 **开放原则**：全量免费、无付费层、可离线运行；本仓库为唯一发行版
 
 ---
@@ -21,7 +21,7 @@ insigoo-sia 是一个 AI 技能包（Skill），把 **insigoo SIA 社会影响�
 
 | 验证                           | 结果                                               |
 | ---------------------------- | ------------------------------------------------ |
-| 腾讯公益平台 100 个项目 L1 批量实测       | 均分 4.97/10，仅 21% 进入「优先推进」档。**已发表且可复算**：报告全文、100 个项目逐项证据块与统计复算脚本见 `github.com/ericyueric/sia-100-report`；解读文章《公益项目最缺的不是钱：三个行业"无人区"接近零通过》见 [微信公众号](https://mp.weixin.qq.com/s/QZJIDJyZPDQCUqCJM9F3Xw)（2026-08） |
+| 腾讯公益平台 100 个项目 L1 批量实测       | 均分 4.97/10，仅 21% 进入「优先推进」档。**已发表且可复算**：报告全文、100 个项目逐项证据块与统计复算脚本见 `github.com/insigoo/sia-100-report`；解读文章《公益项目最缺的不是钱：三个行业"无人区"接近零通过》见 [微信公众号](https://mp.weixin.qq.com/s/QZJIDJyZPDQCUqCJM9F3Xw)（2026-08） |
 | 3 个真实项目 L2 端到端实测              | 打通 L1 → L2 → L3 完整路径；其中 1 个脱敏验证案例随包公开（见 `references/l3/case-study-rural-water.md`） |
 | 项目知识库                       | 223 个公益项目结构化数据，部署于 insigoo 自有云服务器（采集自平台公开页面，本仓库不分发原始数据，仅引用脱敏聚合统计） |
 
@@ -173,7 +173,7 @@ WorkBuddy 用户可在 `~/.workbuddy/mcp.json` 增加 `sia-kb` 条目后重载�
 
 ## 引用
 
-> 因思阁(insigoo). 《公益项目社会影响力评估框架 SIA v3.2.1：L1 逻辑自洽 + L2 指标量化 + L3 社会价值评估 + D 线主体评估》[EB/OL]. github.com/ericyueric/insigoo-sia-open, 2026. MIT License.
+> 因思阁(insigoo). 《公益项目社会影响力评估框架 SIA v3.2.1：L1 逻辑自洽 + L2 指标量化 + L3 社会价值评估 + D 线主体评估》[EB/OL]. github.com/insigoo/insigoo-sia-open, 2026. MIT License.
 
 ## 贡献
 
