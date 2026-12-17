@@ -8,6 +8,7 @@
 **版本**：v3.5.0（2026-12-03） ｜ **许可**：MIT ｜ **作者**：insigoo（因思阁 · 广州市因思阁咨询有限公司）  
 **仓库**：github.com/insigoo/insigoo-sia-open ｜ **联系**：<insigoo@insigoo.cn>  
 **开放原则**：全量免费、无付费层、可离线运行；本仓库为唯一发行版
+**English**: [README.en.md](README.en.md) ｜ **DPG Standard evidence**: [dpg/](dpg/README.md)
 
 ---
 
@@ -21,7 +22,7 @@ insigoo-sia 是一个 AI 技能包（Skill），把 **insigoo SIA 社会影响�
 
 | 验证                           | 结果                                               |
 | ---------------------------- | ------------------------------------------------ |
-| 腾讯公益平台 100 个项目 L1 批量实测       | 均分 4.97/10，仅 21% 进入「优先推进」档。**已发表且可复算**：报告全文、100 个项目逐项证据块与统计复算脚本见 `github.com/ericyueric/sia-100-report`；解读文章《公益项目最缺的不是钱：三个行业"无人区"接近零通过》见 [微信公众号](https://mp.weixin.qq.com/s/QZJIDJyZPDQCUqCJM9F3Xw)（2026-08） |
+| 腾讯公益平台 100 个项目 L1 批量实测       | 均分 4.97/10，仅 21% 进入「优先推进」档。**已发表且可复算**：报告全文、100 个项目逐项证据块与统计复算脚本见 [sia-100-report](https://github.com/insigoo/sia-100-report)；解读文章《公益项目最缺的不是钱：三个行业"无人区"接近零通过》见 [微信公众号](https://mp.weixin.qq.com/s/QZJIDJyZPDQCUqCJM9F3Xw)（2026-08） |
 | 3 个真实项目 L2 端到端实测              | 打通 L1 → L2 → L3 完整路径；其中 1 个脱敏验证案例随包公开（见 `references/l3/case-study-rural-water.md`） |
 | 腾讯公益平台 200 份批量快检判据校准        | 20 份独立双人盲评原始一致率 79%，42 处分歧逐条回读证据裁定后收紧判据；回放一致率升至 89%，当时未达 ≥90% 启动门槛。据此在 v3.3.0 写入「证据三段归位」与批量复现性门槛 |
 | 200 份全量双人重判 + 第三方仲裁（v3.3.0 口径） | 200×10 = 2000 符号位，一致率 **84.15%**（1683/2000）判定 REVIEW，低于小样本 89%；317 处分歧经第三方逐条仲裁，取甲 161 / 取乙 150 / 第三值 6。**未达 90%，分数仅内部方法学记录，不得排序或对外引用**；`publishable=false` |
@@ -127,6 +128,15 @@ insigoo-sia-open/
     ├── README.md                              #   架构 / 接口约定 / 环境变量 / 字段清单 / 开放边界
     ├── calc.ts                                #   净贡献率 / 三信号 / SROI 毛净判定（纯函数）
     └── .env.example                           #   占位符模板，不含任何真实凭据
+├── README.en.md                                # 英文说明（摘要版）
+├── CONTRIBUTING.md / CODE_OF_CONDUCT.md        # 贡献指南 / 行为准则
+└── dpg/                                        # DPG Standard 九项指标的证据说明（英文）
+    ├── README.md                               #   证据索引：权属 / 文档 / 数据导出
+    ├── sdg-relevance.md                        #   SDG 相关性
+    ├── platform-independence.md                #   平台独立性
+    ├── privacy-and-laws.md                     #   隐私与适用法律
+    ├── do-no-harm.md                           #   不造成伤害
+    └── standards-and-best-practices.md         #   开放标准与最佳实践
 ```
 
 ---
@@ -180,10 +190,16 @@ WorkBuddy 用户可在 `~/.workbuddy/mcp.json` 增加 `sia-kb` 条目后重载�
 
 以上保留项**不影响本包的独立使用**；前两类属**不能**开放，不是不愿开放。
 
+## 关于 DPG（数字公共品）
+
+insigoo-sia 是 insigoo DPG Series 的组件之一（[dpg-series](https://github.com/insigoo/dpg-series)）。我们正在准备向 [DPG Registry](https://www.digitalpublicgoods.net/registry) 提交申请，**目前尚未入选，在申请通过前不宣称 DPG 身份**。
+
+DPG Standard 九项指标的证据说明见 [`dpg/`](dpg/README.md)（英文）：SDG 相关性、开源许可、权属、平台独立性、文档、数据导出、隐私与适用法律、开放标准、不造成伤害。其中如实说明了两点：本框架的 D 线发起人尽调会涉及来自公开来源的个人相关信息，以及技能包运行时依赖 AI 大模型、目前未公布开源权重模型上的一致率数据。
+
 ## 引用
 
 > 因思阁(insigoo). 《公益项目社会影响力评估框架 SIA v3.5.0：L1 逻辑自洽 + L2 指标量化 + L3 社会价值评估 + D 线主体评估》[EB/OL]. github.com/insigoo/insigoo-sia-open, 2026. MIT License.
 
 ## 贡献
 
-欢迎 Fork / Issue / PR。若你调整了评分锚点或补充了新的类目指标集，请在 PR 中说明 **改动依据（实测样本数 + 判例）**——本框架每条锚点都应有实测来源，不接受"看起来合理"的修改。
+欢迎 Fork / Issue / PR。提交前请阅读 [CONTRIBUTING.md](CONTRIBUTING.md) 并遵守 [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)：不提交未脱敏的项目材料与个人信息，不提交凭证与内部网络地址，每个 commit 带署名行。若你调整了评分锚点或补充了新的类目指标集，请在 PR 中说明 **改动依据（实测样本数 + 判例）**——本框架每条锚点都应有实测来源，不接受"看起来合理"的修改。
