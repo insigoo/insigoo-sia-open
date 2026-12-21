@@ -1,0 +1,46 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self'; style-src 'unsafe-inline';form-action 'none';base-uri 'none'">
+<title>SIA · 从项目材料开始</title>
+<style>
+*{box-sizing:border-box}body{background:#f6f5ef;color:#153933;font:16px/1.7 system-ui,sans-serif;margin:0}main{max-width:960px;margin:auto;padding:24px}header{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #c6d3cd;padding-bottom:12px}header b{font:700 27px Georgia;letter-spacing:3px}small{font-size:14px;color:#44615a}h1{font-size:clamp(26px,4vw,40px);line-height:1.25;margin:1em 0 .3em}h2{font-size:20px;margin:0}p{margin:.45em 0 1em}.paper{background:white;padding:clamp(14px,3vw,30px);border:1px solid #d4dfd9;border-radius:14px;margin:18px 0}
+button,.button,a{font:inherit;color:#135b50;cursor:pointer}button,.button{padding:8px 14px;border:1px solid #8eaca4;border-radius:7px;background:white;display:inline-block;margin:4px 4px 4px 0}.primary{background:#11584b;color:white;border-color:#11584b}button:hover,.button:hover{box-shadow:0 0 0 2px #92c6b5}button:disabled{opacity:.5;cursor:default}textarea{width:100%;font:inherit;padding:10px;background:#fbfcfa;border:1px solid #aec1b9;color:inherit;border-radius:7px;resize:vertical;margin:.5em 0}#cards{display:grid;grid-template-columns:1fr 1fr;gap:15px}article{border-top:3px solid #479384;padding-top:10px}summary{cursor:pointer}#status:not(:empty),#gaps{background:#fceccb;padding:12px;overflow-wrap:anywhere}#status{position:sticky;top:0}input{accent-color:#11584b}#cards label{display:block}#cards label:first-child{font-weight:bold}#cards small{display:block}#gaps{white-space:pre-line}a{font-weight:bold}#file{max-width:100%}
+@media(max-width:650px){main{padding:15px}#cards{grid-template-columns:1fr}}
+[hidden]{display:none!important}pre,li{white-space:pre-wrap;overflow-wrap:anywhere}pre{font:inherit}textarea{display:block}</style>
+<main><header><b>SIA</b><small>公益项目自查　/　本机试用</small></header>
+<h1>从已有的项目材料开始</h1>
+<p>先看看方案里说清了什么，还有哪些问题值得追问。无需注册，可在浏览器选句，也可在启用本机模型后生成初评。请只使用虚构材料。</p>
+<div id="status" role="status"></div>
+<div class="paper">
+<label for="text"><b>项目方案或进展记录</b></label>
+<textarea spellcheck="false" id="text" rows="6" placeholder="直接粘贴一段中文，也可以先试试下面的虚构项目。"></textarea>
+<button id="scan" class="primary">检查敏感信息</button><button id="sample">试用虚构示例</button><button id="clear">清空</button>
+<p><label>或从本机读取 <input type="file" id="file" accept=".txt,.md,.json"></label></p>
+<small>支持 UTF-8 纯文本、Markdown 和 SIA Skill 摘录 JSON，限 6 万字、1 MB。浏览器按关键词选句，不调用在线模型。刷新前请保存需要的结果。</small>
+</div>
+<div class="paper"><h2>让本机 AI 先读一遍</h2>
+<p id="how">普通浏览模式不会调用模型。需要本机 AI 初评时，请在社区版根目录运行 python start/serve.py --ai，打开终端显示的网址。需要 Ollama 和预先安装的 qwen2.5:7b 模型。</p>
+<button class="primary" hidden id="aiRun">生成本机初评</button>
+<div id="multi"><h2>把几份材料放在一起核对</h2>
+<p>请选择同一项目、同一期次的 2 至 8 份虚构文件（UTF-8 的 TXT、MD、CSV）。本次只读取所选文件，不含上方输入框。合计最多 18000 字。原文件名仅在本页显示。</p>
+<input id="documents" type="file" multiple accept=".txt,.md,.csv" style="max-width:100%"><ol id="names"></ol>
+<button id="merge" class="primary" disabled>检查这些文件</button><button id="forget">取消文件选择</button>
+<small>测量表第一行可用“指标,时点,达标人数”。核对时请对照原文件。修改合并文本后重新选句将不再保留文件对应关系。</small></div></div>
+<section class="paper" hidden id="privacy">
+<h2>逐份检查，删掉能认出个人或项目的线索</h2>
+<p id="stats"></p><p>自动替换可能漏掉正文中的人名、机构、少见经历或健康信息。请逐行修改下方文字，尤其注意未成年人信息。相同代号只表示文字相同。</p>
+<div id="pairs"></div><p id="warning" role="alert"></p>
+<button class="primary" id="applyMask">用修改后的文字在浏览器选句</button><button id="cancel">取消预览</button>
+<div hidden id="transfer"><p id="targetInfo"></p><label><input id="agree" type="checkbox">我已逐份核对，确认仅含虚构资料，同意发送上面的修改稿。</label>
+<button id="send" disabled>发送并生成初评</button></div></section>
+<div id="assessment" class="paper" hidden><h2>项目回顾与初步判断</h2><p>这是根据原始输入生成的初稿。下方摘录的修改只影响快检底稿，不改变这份初稿。修改原文后请重新生成。</p>
+<pre id="brief" style="white-space:pre-wrap;overflow-wrap:anywhere;font:inherit"></pre><button id="saveBrief">下载初评文字版（含原句）</button></div>
+<div id="review" hidden class="paper">
+<h2>逐项核对摘录</h2><p id="source"></p>
+<p>请对照上方原文，勾选意思准确的段落。可改成原文中的其他连续片段。只把实际发生的事放入进展。不能确定的可以跳过。</p>
+<div id="cards"></div>
+<h2>下一步要确认什么？</h2><p id="gaps"></p>
+<button id="save" class="primary">下载已核对的快检底稿</button>
+<p>底稿只含选中的文字，未评分。请保存在受控位置。随后<a href="../l1/index.html" target="_blank" rel="noopener noreferrer">打开设计快检</a>，选择“打开底稿”，导入刚下载的 JSON，核对十项设计问题。资料不完整时可先补充原文。</p>
+</div>
+<details><summary>已经在 AI 助手里使用 SIA Skill？</summary><p>可请助手按 sia-intake/1 格式整理一份虚构材料，下载为 JSON 后在这里读取。助手的数据处理由其平台决定。导入时请核对原文是否完整，程序只能检查摘录是否出现在文件自带的文本中。</p></details>
+</main><script src="../l1/core.js"></script><script src="intake.js"></script><script src="privacy.js"></script><script src="web.js"></script></html>

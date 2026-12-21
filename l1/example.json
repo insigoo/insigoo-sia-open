@@ -1,0 +1,121 @@
+{
+  "version": "sia-l1/3",
+  "rules": "3.5.0-default",
+  "source": {
+    "A": "Fictional scenario. Local reading clubs are scarce.",
+    "B": "40 grade-four pupils in River Town. 30 pupils will retell a story independently by June. Weekly reading circles build recall through practice. Programme budget approved. Weekly sessions use retelling exercises. Pupils vote on the reading list. General safety rules apply. ",
+    "C": "Eight sessions delivered. Staff report progress without a baseline. "
+  },
+  "rows": [
+    {
+      "section": "B",
+      "quote": "40 grade-four pupils in River Town",
+      "reason": "Town and grade are defined",
+      "score": 1,
+      "role": "peer",
+      "origin": "manual",
+      "extra": [],
+      "gap": "",
+      "task": null
+    },
+    {
+      "section": "B",
+      "quote": "30 pupils will retell a story independently by June",
+      "reason": "Target and date specified",
+      "score": 1,
+      "role": "peer",
+      "origin": "manual",
+      "extra": [],
+      "gap": "",
+      "task": null
+    },
+    {
+      "section": "C",
+      "quote": "Eight sessions delivered",
+      "reason": "Delivery count only",
+      "score": 0.5,
+      "role": "peer",
+      "origin": "manual",
+      "extra": [],
+      "gap": "",
+      "task": null
+    },
+    {
+      "section": "B",
+      "quote": "Weekly reading circles build recall through practice",
+      "reason": "Mechanism untested",
+      "score": 0.5,
+      "role": "peer",
+      "origin": "manual",
+      "extra": [],
+      "gap": "",
+      "task": null
+    },
+    {
+      "section": "B",
+      "quote": "Programme budget approved",
+      "reason": "Budget alone is insufficient",
+      "score": 0,
+      "role": "peer",
+      "origin": "manual",
+      "extra": [],
+      "gap": "",
+      "task": null
+    },
+    {
+      "section": "B",
+      "quote": "Weekly sessions use retelling exercises",
+      "reason": "Exercises match the goal",
+      "score": 1,
+      "role": "peer",
+      "origin": "manual",
+      "extra": [],
+      "gap": "",
+      "task": null
+    },
+    {
+      "section": "C",
+      "quote": "Staff report progress without a baseline",
+      "reason": "No measurement details",
+      "score": 0.5,
+      "role": "peer",
+      "origin": "manual",
+      "extra": [],
+      "gap": "",
+      "task": null
+    },
+    {
+      "section": "A",
+      "quote": "Local reading clubs are scarce",
+      "reason": "No alternative provision analysis",
+      "score": 0,
+      "role": "peer",
+      "origin": "manual",
+      "extra": [],
+      "gap": "",
+      "task": null
+    },
+    {
+      "section": "B",
+      "quote": "Pupils vote on the reading list",
+      "reason": "Direct participant decision",
+      "score": 1,
+      "role": "peer",
+      "origin": "manual",
+      "extra": [],
+      "gap": "",
+      "task": null
+    },
+    {
+      "section": "B",
+      "quote": "General safety rules apply",
+      "reason": "Only generic safeguards",
+      "score": 0.5,
+      "role": "peer",
+      "origin": "manual",
+      "extra": [],
+      "gap": "",
+      "task": null
+    }
+  ]
+}

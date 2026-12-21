@@ -40,4 +40,4 @@ The L1 check must follow seven principles, stated in [`SKILL.md`](../SKILL.md):
 | Open interface protocol | The optional server uses the [Model Context Protocol](https://modelcontextprotocol.io), an open protocol, and a plain REST API |
 | Code of conduct for the community | [`CODE_OF_CONDUCT.md`](../CODE_OF_CONDUCT.md) |
 | Contribution rules | [`CONTRIBUTING.md`](../CONTRIBUTING.md): changes to scoring anchors need a traceable case; no personal data in contributions; no credentials in contributions; sign-off on every commit |
-| De-identification before publication | Project names, organisation names, amounts, locations and years removed from the published case study; aggregate statistics only in the published studies |
+| De-identification before publication | Synthetic test fixtures only; aggregate statistics only in the published studies |

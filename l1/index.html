@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>SIA · L1 自检 / Self-check</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#173e39;background:#f3f5ef;font:15px/1.6 system-ui,"Microsoft YaHei",sans-serif}main{max-width:1160px;margin:auto;padding:22px 4%}header,nav,.line{display:flex;gap:9px;flex-wrap:wrap;align-items:center}header{justify-content:space-between}strong{font-size:21px;letter-spacing:1px}h1{font-size:26px;margin:5px 0}h2{font-size:19px;margin:0 0 8px}small,p{color:#526961;font-size:14px;margin:5px 0 12px}button,select,textarea{font:inherit;background:white;color:inherit;border:1px solid #b7cac1;border-radius:8px;padding:7px 12px}button{cursor:pointer}button:hover{border-color:#00755e;background:#e2f5ed}.main,button[aria-current=true]{color:white;background:#126558;border-color:#126558}textarea{width:100%;resize:vertical;display:block;margin:5px 0 12px;padding:9px}label{font-weight:600}article{background:white;border:1px solid #dae3da;padding:20px;border-radius:16px;min-width:0}section{display:grid;grid-template-columns: .94fr 1.06fr;gap:16px;margin:16px 0}aside{background:#153f38;color:#fff;border-radius:15px;padding:17px 22px;margin:16px 0}#summary{font-size:19px;font-weight:600}#hint{color:#fce09d}#tabs{display:grid;grid-template-columns:repeat(5,1fr);margin-bottom:16px}#tabs button{padding:6px 0;font-size:14px}#msg{color:#943921;font-weight:bold;min-height:25px}pre{white-space:pre-wrap;font:inherit}details{margin:14px 0}summary{cursor:pointer}footer{margin:22px 0;color:#59736c}button:disabled{opacity:.55;cursor:default} @media(max-width:760px){section{grid-template-columns:1fr}article{padding:14px}main{padding:12px}button{padding:7px 9px}}
+</style>
+<main>
+<header><strong>◒ &nbsp; insigoo / SIA</strong><nav><button id="lang">English</button><button id="demo"></button><button id="reset"></button></nav></header>
+<aside><h1 id="title"></h1><div id="summary"></div><div id="hint"></div></aside>
+<p id="privacy"></p>
+<nav><button id="open"></button><button id="base"></button><button id="save"></button><button id="prompt"></button><button id="ai"></button><button class="main" id="download"></button></nav>
+<input hidden id="file" type="file" accept=".json">
+<article id="comparison" hidden><h2 id="compareTitle"></h2><pre id="changes"></pre><button id="forget"></button></article>
+<article style="margin-top:14px"><div class="line"><button id="plan"></button><b id="progress"></b></div><nav id="board"></nav></article>
+<section>
+<article><h2 id="sourceTitle"></h2><p id="guide"></p>
+<label for="A" id="la"></label><textarea id="A" rows="3" spellcheck="false"></textarea>
+<label for="B" id="lb"></label><textarea id="B" rows="6" spellcheck="false"></textarea>
+<label for="C" id="lc"></label><textarea id="C" rows="4" spellcheck="false"></textarea>
+<button id="lock"></button> <button id="append"></button><div id="more" hidden><select id="part" aria-label="Source"><option>A</option><option>B</option><option>C</option></select><textarea id="newText" aria-label="New evidence"></textarea><button id="apply"></button></div>
+<details><summary id="how"></summary><p id="instructions"></p><code>[{"q":1,"section":"B","quote":"…"}]</code></details>
+</article>
+<article><nav id="tabs"></nav><h2 id="question"></h2><p id="tip"></p>
+<div class="line"><label id="evidence" for="quote"></label><select aria-label="Section" id="section"><option>A</option><option>B</option><option>C</option></select><small id="origin"></small></div>
+<textarea id="quote" spellcheck="false" rows="2"></textarea>
+<div id="extras"></div><button id="add"></button>
+<p></p><label for="gap" id="gapLabel"></label> <select id="gap"></select><p></p>
+<label for="reason" id="why"></label><textarea id="reason" spellcheck="false" rows="2"></textarea>
+<details id="taskBox"><summary id="taskHeader"></summary>
+<label id="actionLabel" for="action"></label><textarea rows="2" id="action"></textarea>
+<label id="needLabel" for="need"></label><textarea rows="2" id="need"></textarea>
+<div class="line"><label id="ownerLabel" for="owner"></label><input id="owner" size="12" autocomplete="off">
+<label id="dueLabel" for="due"></label><input id="due" type="date"></div>
+<label id="proofLabel" for="proof"></label><textarea id="proof" rows="1"></textarea>
+<select id="state" aria-label="Status"></select></details>
+<div class="line"><select id="role" aria-label="Reviewer"></select><select id="score" aria-label="Score"></select><button class="main" id="confirm"></button></div>
+<div id="msg" role="alert"></div><small id="note"></small>
+</article></section>
+<details><summary id="preview"></summary><pre id="out"></pre></details>
+<footer>MIT · v3.5.0 / L1 · REVIEW · publishable=false</footer>
+</main>
+<script src="core.js"></script><script src="ui.js"></script></html>
+

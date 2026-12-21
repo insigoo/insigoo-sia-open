@@ -1,0 +1,55 @@
+{
+  "format": "sia-review/1",
+  "method": "3.5.0",
+  "profile": {
+    "project": "",
+    "period": "",
+    "need": "",
+    "team": "",
+    "action": "",
+    "output": "",
+    "short": "",
+    "long": "",
+    "assumption": "",
+    "progress": "",
+    "origin": ""
+  },
+  "governance": {
+    "entity": "",
+    "policy": "",
+    "execution": "",
+    "event": "",
+    "frequency": "",
+    "response": "",
+    "citation": ""
+  },
+  "design": [
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+  ],
+  "metrics": [
+    {
+      "name": "",
+      "scope": "",
+      "target": "",
+      "unit": "人",
+      "base": "",
+      "plan": "",
+      "actual": "",
+      "denom": "",
+      "coverage": "待核",
+      "source": "",
+      "leads": "",
+      "action": ""
+    }
+  ],
+  "history": []
+}

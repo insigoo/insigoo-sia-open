@@ -4,33 +4,7 @@ This page describes what data insigoo-sia handles, what it does not handle, and 
 
 ## Summary
 
-- **The repository contains no personal data.** It holds methodology documents, scoring tables, report templates, a de-identified case study and open-source code.
-- **The package collects nothing.** It has no server, no account system and no telemetry, and it makes no network request.
-- **Assessments can involve personal data**, because project proposals contain stories about beneficiaries and because one optional part of the tool examines the people who run a project. The package sets rules for this, described below. The data stays with the user.
-
-## 1. What the repository itself contains
-
-| Content | Personal data? |
-|---|---|
-| Methodology and instructions (`SKILL.md`, `references/*.md`) | No. They are written rules and descriptions |
-| Scoring tables in JSON | No |
-| Report templates | No. They contain placeholders |
-| Case study, [`references/l3/case-study-rural-water.md`](../references/l3/case-study-rural-water.md) | No. The project name, the names of the organisations, the project number, amounts, locations and years have been removed |
-| Code (`scripts/`, `server/calc.ts`) | No credentials and no data |
-| Research statistics published elsewhere | Aggregate figures only. The 200-project study states that its public data package contains no project names, numbers, pages or notes |
-
-The repository does not distribute the raw data of 223 projects that the maintainers collected from public project pages on crowdfunding platforms. Only de-identified aggregate statistics are published. See [`NOTICE.md`](../NOTICE.md) section 2.
-
-## 2. What the package does
-
-insigoo-sia is a set of files placed in the folder of an AI assistant. It does not:
-
-- collect, store or transmit any data;
-- create accounts or identify users;
-- send telemetry or usage statistics;
-- make network requests.
-
-The only script, [`scripts/sia-to-pdf.py`](../scripts/sia-to-pdf.py), renders a local HTML file to PDF on the user's own machine.
+The community workbook runs locally. Its optional inference preview uses an explicitly started loopback model. Files exported by the user can contain sensitive quotations and are unencrypted. The Skill uses the host model, which may process data off device. Confirm authority and data handling before opening any attachment. Never use sensitive material in public feedback.
 
 ## 3. Personal data that users may process
 
@@ -66,13 +40,9 @@ See [`references/d0-kyc-fields.md`](../references/d0-kyc-fields.md) and [`refere
 
 When a user gives a document to an AI assistant, the assistant and its provider process that document under their own privacy policy. insigoo-sia does not control this and receives nothing from it. The README tells users that the tool is designed to be used offline with a local model if they need to keep documents on their own machine.
 
-## 4. The optional server component
+## 4. Local service
 
-Users who want to compare a project with an existing project database can connect insigoo-sia to a database of their own through an MCP server or a REST API. The interface is specified in [`server/README.md`](../server/README.md).
-
-- The field list contains project and organisation data: project name, organisation name, category, platform, scores. It is designed for organisations, not for individuals.
-- The database belongs to the user. The specification recommends a read-only account with `SELECT` permission only, bound to `127.0.0.1` for the REST form and not exposed to the public internet.
-- Connection settings are read from environment variables. The repository ships only a template, `server/.env.example`, with no real values.
+Keep the server bound to loopback. Close it after use and delete unneeded downloads or copies according to the retention agreement.
 
 ## 5. Applicable laws
 

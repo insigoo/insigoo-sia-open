@@ -15,6 +15,7 @@ def html_to_pdf(html_path, pdf_path=None):
     with sync_playwright() as p:
         browser = p.chromium.launch(headless=True)
         page = browser.new_page(viewport={"width": 1280, "height": 720})
+        page.route("**/*", lambda route: route.continue_() if route.request.url == Path(html_path).as_uri() else route.abort())
         page.goto(Path(html_path).as_uri())
         page.wait_for_load_state("networkidle")
         page.pdf(

@@ -9,3 +9,24 @@
 __pycache__/
 *.pyc
 .DS_Store
+
+# Private review artifacts
+private/
+L1-pilot-*/
+sia-private*.json
+*底稿*.json
+*补证*.json
+*离线复评*.html
+*复查台账*.csv
+
+# Review exports, private credentials and local builds
+SIA-review*.json
+SIA-review*.html
+*.pem
+*.key
+*.pfx
+*.zip
+*.pdf
+*.docx
+*.xlsx
+*.csv

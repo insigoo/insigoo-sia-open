@@ -1,10 +1,14 @@
+# Evidence index
+
+See [the 3.5.2 distribution inventory](../DPG.md) for current scope. The following background covers method 3.5.0. No recognition is claimed. See [METHOD.md](../METHOD.md) for assessment procedures and [README.md](../README.md) for installation.
+
 # Digital Public Goods (DPG) nomination evidence
 
 This folder documents how **insigoo-sia** (this repository) maps to the nine indicators of the [DPG Standard](https://www.digitalpublicgoods.net/standard). It exists so that reviewers, and anyone else who is interested, can check each indicator against evidence in the repository.
 
 > **Status.** insigoo-sia is **not** listed in the [DPG Registry](https://www.digitalpublicgoods.net/registry). We are preparing a nomination and we do not claim DPG status unless and until the application is approved. The rest of this repository is written in Chinese; this folder is in English so that it can be reviewed internationally.
 
-## What is being nominated
+## Method background
 
 | Item | Value |
 |---|---|
@@ -12,7 +16,7 @@ This folder documents how **insigoo-sia** (this repository) maps to the nine ind
 | Version in scope | v3.5.0 (2026-12-03) |
 | Repository | <https://github.com/insigoo/insigoo-sia-open> |
 | License | MIT, see [`LICENSE`](../LICENSE) and [`NOTICE.md`](../NOTICE.md) |
-| Type | Open software and open content: an instruction package (a "skill") for AI assistants, plus machine-readable scoring tables and scripts |
+| Proposed type (under review) | Open software, including the [offline L1 prototype](../l1/README.md). Confirm scope before applying. MIT covers software. Separate open content nomination requires an eligible content licence and a rights review. |
 | Languages | Chinese (methodology and instructions); English (this folder and [`README.en.md`](../README.en.md)) |
 | Owner | 因思阁 insigoo (广州市因思阁咨询有限公司, Guangzhou, China) |
 | Maintainer and authorised representative | 俞潮, insigoo@insigoo.cn |
@@ -50,12 +54,12 @@ insigoo-sia turns evaluation practice into a step-by-step procedure that any AI 
 | Document | Purpose |
 |---|---|
 | [`README.md`](../README.md) (Chinese), [`README.en.md`](../README.en.md) (English) | What the tool is, what has been validated, how to use it, and its limits of use |
-| [`SKILL.md`](../SKILL.md) | The complete evaluation procedure: L1 logic check, L2 indicator scoring, D-line organisational assessment, and the rules for each |
+| [`SKILL.md`](../SKILL.md) | Entry point to the evaluation procedure: L1 logic check, L2 indicator scoring, D-line organisational assessment, and the rules for each |
 | [`references/l2-scoring-rubrics.md`](../references/l2-scoring-rubrics.md) | Scoring anchors for the four L2 dimensions and the five evidence grades, with benchmark cases |
-| [`references/l1-signal-rubric.md`](../references/l1-signal-rubric.md) | Literal signal definitions for the optional high-precision mode added in v3.5.0 |
+| [`references/l1-signal-rubric.md`](../references/l1-signal-rubric.md) | Literal signal definitions for the experimental signal mode added in v3.5.0 |
 | [`references/indicators-*.md`](../references/) | Reference indicator sets for five project domains: medical assistance, nature conservation, education, rural development and poverty relief, elderly care |
 | [`references/d0-kyc-fields.md`](../references/d0-kyc-fields.md), [`d1-kyb-dimensions.md`](../references/d1-kyb-dimensions.md), [`d2-kyi-bridge.md`](../references/d2-kyi-bridge.md) | D-line assessment of the organisation behind a project |
-| [`references/l3/`](../references/l3/) | L3 social-value assessment (SROI method draft), the counterfactual calculator and one de-identified case study |
+| [`references/l3/`](../references/l3/) | L3 social-value assessment (SROI method draft), the counterfactual calculator and one synthetic example |
 | [`templates/sia-report.html`](../templates/sia-report.html), [`references/l2-report-template.md`](../references/l2-report-template.md) | Report templates |
 | [`CHANGELOG.md`](../CHANGELOG.md) | Version history, including every validation result, whether passed or not |
 
@@ -67,6 +71,7 @@ The repository holds no database. Users create data when they run an assessment,
 
 | Data | Format | How |
 |---|---|---|
+| L1 review prototype | JSON, Markdown | [Draft schema](../l1/draft.schema.json), [synthetic example](../l1/example.json), [offline reproduction](../l1/README.md). Private drafts contain source text. |
 | L2 scoring rubric | JSON | [`references/l2-scoring-machine-readable.json`](../references/l2-scoring-machine-readable.json) |
 | D-line scorecard | JSON | [`references/d-line-scoring-machine-readable.json`](../references/d-line-scoring-machine-readable.json) |
 | Assessment outputs | Markdown (default), HTML, PDF | The AI assistant writes the report; [`scripts/sia-to-pdf.py`](../scripts/sia-to-pdf.py) converts the HTML template to PDF |

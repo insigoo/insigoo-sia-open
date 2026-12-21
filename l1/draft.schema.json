@@ -1,0 +1,190 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SIA L1 private draft",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "rules",
+    "source",
+    "rows"
+  ],
+  "properties": {
+    "version": {
+      "const": "sia-l1/3"
+    },
+    "rules": {
+      "const": "3.5.0-default"
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "A",
+        "B",
+        "C"
+      ],
+      "properties": {
+        "A": {
+          "type": "string"
+        },
+        "B": {
+          "type": "string"
+        },
+        "C": {
+          "type": "string"
+        }
+      }
+    },
+    "rows": {
+      "type": "array",
+      "minItems": 10,
+      "maxItems": 10,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "section",
+          "quote",
+          "reason",
+          "score",
+          "role",
+          "origin",
+          "extra",
+          "gap",
+          "task"
+        ],
+        "properties": {
+          "section": {
+            "enum": [
+              "A",
+              "B",
+              "C"
+            ]
+          },
+          "quote": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string"
+          },
+          "score": {
+            "enum": [
+              null,
+              0,
+              0.5,
+              1
+            ]
+          },
+          "role": {
+            "enum": [
+              "",
+              "self",
+              "peer"
+            ]
+          },
+          "origin": {
+            "enum": [
+              "manual",
+              "candidate"
+            ]
+          },
+          "gap": {
+            "enum": [
+              "",
+              "no_field",
+              "not_disclosed",
+              "not_collected",
+              "unverified"
+            ]
+          },
+          "extra": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "section",
+                "quote"
+              ],
+              "properties": {
+                "section": {
+                  "enum": [
+                    "A",
+                    "B",
+                    "C"
+                  ]
+                },
+                "quote": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            }
+          },
+          "task": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "additionalProperties": false,
+            "required": [
+              "action",
+              "owner",
+              "due",
+              "need",
+              "state",
+              "proof"
+            ],
+            "properties": {
+              "action": {
+                "type": "string"
+              },
+              "owner": {
+                "type": "string"
+              },
+              "due": {
+                "type": "string"
+              },
+              "need": {
+                "type": "string"
+              },
+              "state": {
+                "enum": [
+                  "todo",
+                  "doing",
+                  "review",
+                  "done"
+                ]
+              },
+              "proof": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "if": {
+          "properties": {
+            "score": {
+              "type": "number"
+            }
+          }
+        },
+        "then": {
+          "properties": {
+            "role": {
+              "enum": [
+                "self",
+                "peer"
+              ]
+            },
+            "reason": {
+              "pattern": "\\S"
+            }
+          }
+        }
+      }
+    }
+  }
+}

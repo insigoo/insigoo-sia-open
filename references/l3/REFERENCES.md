@@ -32,9 +32,7 @@
 
 | 来源 | 说明 |
 |------|------|
-| 腾讯公益平台 100 个项目 L1 批量实测 | L1 层验证基础，均分 4.97/10，21% 进入优先推进档 |
-| sia_kb 结构化项目库（223 个项目） | L2 层指标与证据分级的实证来源；L3 货币化轨道目前仅 1 个 L2-A 验证案例 |
-| 某农村饮水工程等项目的第三方 SROI 评估复盘 | 确立 L3「反双重扣减红线」（见 `l3-redline-double-deduction.md`）；脱敏案例见 `case-study-rural-water.md` |
+| 内部 SROI 方法复盘 | 确立 L3「反双重扣减红线」（见 `l3-redline-double-deduction.md`）；虚构算例见 `synthetic-example.md` |
 
 ---
 

@@ -1,0 +1,31 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; worker-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none';form-action 'none'">
+<title>SIA · 项目自查与复评</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#153932;background:#f6f5ee;font:16px/1.72 system-ui,sans-serif;overflow-wrap:anywhere}main{max-width:1000px;margin:auto;padding:24px}header,.bar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}header{border-bottom:1px solid #bdd2ca;padding:8px 0 16px}header strong{letter-spacing:.18em;font:700 26px Georgia}a{color:#126454}h1{font-size:clamp(28px,5vw,46px);line-height:1.26;letter-spacing:-.03em}h2{font-size:23px;margin:6px 0 12px}h3{font-size:18px}p{margin:8px 0}section,article{padding:22px;border:1px solid #ceded5;background:white;border-radius:16px;margin:20px auto}button,.pick{font:inherit;cursor:pointer;background:white;color:#134e43;border:1px solid #91b5aa;padding:8px 14px;border-radius:8px;display:inline-block;margin:4px 3px 4px 0}button:hover,.pick:hover{background:#e2f2e9}.main,.main:hover{background:#12574b;color:white}label{display:block;margin:10px 0;font-weight:600}small{display:block;font-weight:400;color:#486961;font-size:14px}input,textarea,select{width:100%;min-width:0;max-width:100%;font:inherit;color:#12382e;padding:9px;border-radius:7px;border:1px solid #99b5ae;background:#fff;margin-top:4px}input[type=checkbox]{width:auto}textarea{resize:vertical;min-height:75px}summary{cursor:pointer;padding:9px 0;font-weight:600}details{margin:10px 0}aside,.notice{border-left:4px solid #ae761c;padding:12px;background:#fff6e3}#msg{color:#834815;font-weight:600}#msg:not(:empty){position:sticky;top:0;padding:12px;background:#fff2d6;z-index:3}.grid,.path{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 18px}.path{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.path div,.result{background:#eaf5ee;padding:14px;border-radius:8px;white-space:pre-wrap}.path b{display:block;margin-bottom:8px;color:#08574c}.path div:nth-child(n+3){background:#fbf0d7}article{background:#fbfcfa}#sheet p{white-space:pre-wrap}#sheet article{break-inside:avoid}nav{margin:16px 0}nav a{margin-right:16px}button:disabled{opacity:.5;cursor:default}[hidden]{display:none!important}.use{font-size:14px;padding:4px 9px}.note{font-size:14px;color:#576b64}@media(max-width:660px){main{padding:13px}section,article{padding:14px}.grid,.path{grid-template-columns:1fr}h2{font-size:20px}}@media print{body{background:white}body:not(.ready) main,body.ready main>:not(#sheet){display:none}#sheet{border:none;margin:0;padding:0}}
+</style>
+<main spellcheck="false"><header><strong>SIA</strong><span>社会影响力评估　/　本地自查</span></header>
+<div id="intro"><h1>项目做到了什么？<br>哪些改变有证据支持？</h1>
+<p>从现有资料开始，回顾项目设计，核对实际成果，再检查组织制度和执行凭据。材料不足也能生成补证清单。</p>
+<p>免费，无需登录或密钥。可手工选句，也可打开 SIA Skill 生成的 JSON 底稿。此页不自动调用 AI。仅在当前浏览器处理，不向模型或网站发送项目内容。使用你有权处理的去标识化材料，勿填姓名、联系方式和名单。敏感资料请在断网的社区版处理。</p>
+<div class="bar"><div><button id="demo">试用虚构项目</button><button id="open">打开底稿</button><input type="file" id="json" accept=".json" hidden><button id="clear">清空本页</button></div><button class="main" id="go">开始自查 ↓</button></div>
+<nav><a href="../start/index.html" target="_blank" rel="noopener">本机选句与可选模型 ↗</a><a href="../l1/index.html" target="_blank" rel="noopener">逻辑快检 ↗</a><a href="#design">项目回顾</a><a href="#measure">核对成果</a><a href="#org">组织治理</a><a href="#save">保存与复评</a></nav></div>
+<div role="status" id="msg"></div>
+<section id="design"><small>01　/　项目设计 · L1</small><h2>原来希望解决什么问题？</h2>
+<details id="importer" open><summary>选择文件或粘贴资料，检查敏感信息</summary>
+<small>同一项目、同一期次，最多 8 份。支持 TXT、MD、CSV；通过本机服务或官网还可读取 DOCX、XLSX、文字 PDF。复杂表格、图片或批注可能遗漏，请对照原件。文件名不会进入底稿。</small>
+<input id="files" type="file" multiple accept=".txt,.md,.csv,.pdf,.xlsx,.docx"><textarea id="raw" placeholder="或在这里粘贴资料。请事先删除身份信息。" aria-label="原始文字"></textarea>
+<button id="mask">检查并预览修改稿</button>
+<div id="preview" hidden><small id="stats"></small><textarea rows="7" id="safe" aria-label="修改稿"></textarea><p>修改稿仅作选句。请核对后手动采用；未采用的文字不进入底稿。</p><button id="suggest" class="main">查看可用原句</button></div>
+<button id="discard">放弃本批原文和预览，保留已采用的内容</button><div id="suggestions"></div></details><div id="profile"></div>
+<details><summary>展开十项设计核对与改进提示</summary><p>按原文写下依据或待解决的问题。留空视为待核，以下不计分。</p><div id="questions"></div></details></section>
+<section id="measure"><small>02　/　成果测量 · L2</small><h2>实际记录能支持原目标吗？</h2>
+<p>每次核对一个目标、同一组人和同一时点。支持最低数量和最低比例。尚无数据时，先填写测量计划。冲突未解决时暂停判断。</p><div id="metrics"></div><button id="more">＋ 添加指标</button></section>
+<section id="org"><small>03　/　组织治理 · D</small><h2>制度写了什么？有执行记录吗？</h2><p>分别核实主体身份、制度、执行和事件。项目证据不足不能推定组织违规。单次事件单列，另核频率与整改。</p><div id="governance"></div></section>
+<section id="save"><small>04　/　保存与复评</small><h2>保存这次判断，准备下次复核</h2>
+<p>先下载 JSON 底稿。以后可重新打开、补充资料并比较两版结果。下载文件含人工填入的资料，未加密，请妥善保管。刷新会丢失未保存内容。</p>
+<button id="draft">保存可重开的底稿</button><button id="revision">保留本版，开始补证</button>
+<label><input type="checkbox" id="review"> 我已核对项目、期次、引用及待补项，确认生成自查报告。</label>
+<button class="main" id="build" disabled>预览自查报告</button><button id="download" disabled>下载 HTML 报告</button><button id="print" disabled>打印 / PDF</button></section>
+<section id="sheet" hidden></section>
+</main><script src="core.js"></script><script src="privacy.js"></script><script src="work.js"></script></html>
