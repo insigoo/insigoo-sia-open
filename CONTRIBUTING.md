@@ -42,4 +42,4 @@ Please also read our [Code of Conduct](CODE_OF_CONDUCT.md).
 
 Use only independently invented examples. Keep real and de-identified test cases, drafts, screenshots, embedded reports and evidence outside public repositories and release archives.
 
-**贡献检查状态**　Issue 表单和 PR 模板已提供。当前仓库尚未启用自动检查，请先按开发框架在本地运行检查，并由维护者人工复核。工作流样例见 development/workflow-examples，社区 ZIP 中也附有相应配置。
+**贡献检查**　GitHub Actions 会核对 Issue 和 PR 的必填项、关联任务及修改范围，并运行开发基线和反向测试。检查失败请查看 Actions 记录。自动检查不能代替人工复核，也不会自动清除敏感信息。请在提交前按开发框架自检。
