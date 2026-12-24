@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "method": "3.5.0",
+  "modules": {
+    "toc": {"name":"项目回顾与变革理论重构","assets":["METHOD.md","templates/sia-report.html"],"views":["timeline","pathway"]},
+    "l1": {"name":"项目设计质量","assets":["references/assumption-patterns.md","references/four-module-rubric.md","references/l1-signal-rubric.md","l1/core.js","l1/check.js","l1/example.json"],"views":["design"]},
+    "l2": {"name":"实际成果和证据","assets":["references/l2-report-template.md","references/l2-scoring-rubrics.md","references/l2-scoring-machine-readable.json"],"views":["outcomes"]},
+    "l3": {"name":"社会价值与估算边界","assets":["references/l3/l3-design-draft.md","references/l3/l3-calculator.ts","references/l3/l3-redline-double-deduction.md"],"views":["value"]},
+    "d": {"name":"组织治理和成果引用","assets":["references/d0-kyc-fields.md","references/d1-kyb-dimensions.md","references/d2-kyi-bridge.md","references/d-line-scoring-machine-readable.json"],"views":["governance"]}
+  },
+  "community":["start/serve.py","start/index.html","workbook/blank.json","workbook/FORMAT.md","workbook/core.js","workbook/index.html","scripts/recompute.py","SKILL.md","LICENSE"],
+  "l2_weights":[25,30,25,20]
+}

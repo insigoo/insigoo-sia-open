@@ -1,10 +1,9 @@
-# SIA · Social Impact Assessment
+# SIA Community 3.5.3-preview.1
 
-[中文](README.md) · [Skill and community downloads](https://github.com/insigoo/insigoo-sia-open/releases/tag/v3.5.2) · [Method](METHOD.md) · [Contribution guide](CONTRIBUTING.md)
+[Stable release and Skill download](https://github.com/insigoo/insigoo-sia-open/releases/tag/v3.5.2) · [Method](METHOD.md) · [DPG documentation](dpg/README.md)
 
-Choose insigoo-sia for host-assisted reviews. Import the Skill ZIP with SKILL.md at its root, check the host data policy and try independently invented material first. Choose SIA-community for local self-review with no API key. Both editions use the same JSON workbook. Keep all project data and extracts out of public submissions.
+Manual mode works offline. For optional cloud assessment see [setup](start/FULL-USAGE.md). Confirming sends extracted text to your provider and may incur charges. Use authorized, de-identified material only. Two synthetic projects produced downloadable reports via TokenHub DeepSeek. Outcome scores differed by five points from the website test build. One design recommendation changed. Local Qwen 2.5 7B did not complete the trial. Review against source documents before acting. Use only independently invented examples in issues and pull requests.
 
-## Community edition
 
 Extract to a new directory. From it, run python3 -B start/serve.py (python on Windows) with Python 3.10+ and open the printed loopback address in a current browser. No package install, cloud key or studio backend is required for basic use. Keep the port local. The interface and assessment guidance are in Chinese.
 
@@ -15,3 +14,5 @@ Only process authorised de-identified material. Review masking manually. Files y
 For optional local inference, install Ollama and a local model separately. Run python3 -B start/serve.py --ai --model qwen2.5:7b with an installed model name. Use fictional material in the separate local model preview. Inspect all generated claims. Restart without --ai to recover from model errors. No AI is required in the workbook.
 
 Check MANIFEST.sha256 against the extracted files and the archive digest against a trusted copy. Upgrade beside the existing directory and reopen a copy of the workbook. To roll back, stop the new server and restart the earlier one with the original file. See LICENSE, NOTICE.md and DPG.md for scope and limitations.
+
+Experimental local consultation is available with --ai and a preinstalled offline Ollama model. It needs a 32768-token context and long JSON output. Up to eight files and 6000 characters. Selecting files starts inference. Manual self-review stays available without a model.

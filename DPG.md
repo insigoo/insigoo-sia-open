@@ -1,4 +1,4 @@
-# SIA Community 3.5.2 · Evidence for review
+# SIA Community 3.5.3 · Evidence for review
 
 This inventory describes the shipped local software. It makes no claim of recognition, legal certification or measured SDG impact.
 
@@ -15,3 +15,9 @@ This inventory describes the shipped local software. It makes no claim of recogn
 | 9 Do no harm | Explicit uncertainty, dispute handling and separate execution evidence in workbook/work.js and references/d2-kyi-bridge.md. | No automatic funding or sanction decisions. Restrict access to local files. Record corrections and let affected parties respond. |
 
 Report defects with version, platform, expected and actual outcome, and independently invented data only. Recheck privacy, link integrity and the fictional regression after each change. Keep sensitive incidents out of public reports.
+
+## Optional consultation, 3.5.3 candidate 2
+
+Consent and boundaries are in start/consult.html. start/consult.js masks selected text before sending it to the loopback service. The service uses an optional, preinstalled local model. start/consult.py checks evidence, time windows and privacy before exporting recommendations. Check generated text manually. Pattern checks can miss sensitive content or withhold safe actions. The model is not bundled. Its license and resource needs must be checked separately. The manual workbook does not depend on it. This candidate has no DPGA designation.
+
+Cloud assessment is opt-in and sends extracted text to the selected provider. Retention and billing depend on that provider. Manual mode has no such dependency. See start/FULL-USAGE.md.

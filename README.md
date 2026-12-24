@@ -1,21 +1,38 @@
-# SIA · 公益项目社会影响力评估
+# SIA 社区版 3.5.3-preview.1
 
-[English](README.en.md) · [下载两个发行包及 SHA-256 摘要](https://github.com/insigoo/insigoo-sia-open/releases/tag/v3.5.2) · [评估方法](METHOD.md) · [参与贡献](CONTRIBUTING.md)
+[稳定版及 Skill 下载](https://github.com/insigoo/insigoo-sia-open/releases/tag/v3.5.2) · [评估方法](METHOD.md) · [DPG 材料](dpg/README.md)
 
-SIA 帮助公益项目团队回顾项目设计、核实成果并找出下一步要补的证据。软件由因思阁 insigoo 以 MIT 许可开放。版本 3.5.2 沿用 3.5.0 评估方法。请使用本次发行包，旧版本不再推荐分发。
+## 邀请你一起打磨 SIA
 
-| 适合的场景 | 下载文件 | 如何开始 |
-| --- | --- | --- |
-| 在 WorkBuddy 等智能体里进行辅助评估 | [insigoo-sia-3.5.2.zip](https://github.com/insigoo/insigoo-sia-open/releases/download/v3.5.2/insigoo-sia-3.5.2.zip) | 导入原 ZIP，先用虚构内容试用。宿主模型的数据处理方式由宿主决定。 |
-| 在自己的电脑独立运行，资料留在本机 | [SIA-community-3.5.2.zip](https://github.com/insigoo/insigoo-sia-open/releases/download/v3.5.2/SIA-community-3.5.2.zip) | 解压后运行 python -B start/serve.py，打开终端打印的网址。 |
+如果你在做公益项目，欢迎用 SIA 复盘三件事。项目原来想改变什么？现在有哪些证据？下一期可以怎样改进？
 
-## 使用 Skill
+[下载社区预览版](https://github.com/insigoo/insigoo-sia-open/releases/tag/community-v3.5.3-preview.1) · [提交建议](https://github.com/insigoo/insigoo-sia-open/issues/new/choose) · [贡献指南](https://github.com/insigoo/insigoo-sia-open/blob/main/CONTRIBUTING.md)
 
-安装后可以说「请用 SIA 复盘一个虚构的纸艺班。目标是结课时 20 名学员中至少 80% 能独立完成纸盒。已上两次课，结课时 15 人达标。请把原计划、执行与成果分开，告诉我下一步要核实什么。」应识别出 75% 低于目标，不能把上课次数当成能力变化。
+### 如何开始
 
-[技能指令](SKILL.md) 调用方法手册及 references 下的分级标准。先确认材料授权与模型去向，不同意外发时使用本地自查。两版可通过 [JSON 底稿](workbook/FORMAT.md) 交接。不要把真实资料、摘录、改写案例或个人信息放到仓库、Issue 或 PR。参阅 [测试说明](TESTING.md)。
+解压发布附件中的 SIA-community-3.5.3-preview.1.zip，在解压目录使用 Python 3.10 或以上版本运行以下命令，打开终端显示的本机网址。
 
-## 独立运行社区版
+~~~sh
+python -B start/serve.py
+~~~
+
+默认是手动自查，不需要账号、密钥或联网。想用 AI 生成结项报告，请看[模型配置说明](start/FULL-USAGE.md)。云端模式需要自己的密钥，确认后会把提取的全部文字发给所选服务商，可能产生费用。请先自行脱敏并确认授权。敏感材料请留在离线环境。
+
+### 哪些地方还需要改进
+
+用两组独立虚构的办公文件测试时，社区版通过腾讯云 TokenHub 的 DeepSeek 模型生成并下载了两份报告。与官网测试副本相比，两组的过程覆盖均为 75%，但成果总分都相差 5 分，其中一组的设计快检还跨过了建议门槛。请对照原件复核，尤其不要用单次评分决定资助、处罚或公开背书。
+
+本机 Qwen 2.5 7B 本轮未能生成合格报告。其他兼容接口还未逐一验证。扫描件、复杂表格、跨期更正和撤回记录需要人工核对。社会价值部分仅作贡献分析，治理部分为资料初查。本次发布不代表获得 DPGA 认证。
+
+### 一起共创
+
+**贡献检查状态**　Issue 表单和 PR 模板已提供。当前仓库尚未启用自动检查，请先按开发框架在本地运行检查，并由维护者人工复核。工作流样例见 development/workflow-examples，社区 ZIP 中也附有相应配置。
+
+我们尤其欢迎三类贡献。项目伙伴可以指出哪些报告段落看不懂，评估同行可以比较同一证据的不同判读，开发者可以帮助改进本地模型适配、表格读取和跨端评分一致性。
+
+请按 Issue 表单写清入口、版本、复现步骤、预期结果和验收办法。PR 关联 Issue，并遵循开发框架和审核流程。公开讨论只用从零编写的虚构例子。请勿提交真实项目、脱敏改写、截图、原件、密钥或个人信息。反馈不要求提供项目材料。
+
+**参与贡献**　[开发框架](development/FRAMEWORK.md) · [审核流程](development/REVIEW.md) · [贡献指南](CONTRIBUTING.md) · [测试规则](TESTING.md)。请先提 Issue，写明入口、问题、预期和复现方式。产品 PR 关联 Issue 与独立任务单。规则或评分改动应单独提案。公开材料只用独立虚构示例。下载包不会自动启用 GitHub 分支保护。
 
 公益项目负责人可以用它整理项目设计、核对成果、记录组织制度与执行凭据，导出可重开的自查底稿和报告。方法版本 3.5.0。主程序使用 Python 3.10+ 标准库和现代浏览器。无需账号、工作室服务或密钥。见 [English](README.en.md) 和 [开放软件证据](DPG.md)。
 
@@ -32,3 +49,9 @@ SIA 帮助公益项目团队回顾项目设计、核实成果并找出下一步�
 预先安装 Ollama 和本地模型后运行 python -B start/serve.py --ai --model qwen2.5:7b，可替换为已安装的模型名。打开「本机选句与可选模型」，先用虚构数据核对。该附加页面只用于演示和初评，不用于上传真实资料。模型可能误判，失败时退出并按基础模式启动。主页面不自动向此服务提交内容。附加的 PDF 脚本需另装 Playwright 与 Chromium，仅处理可信的自包含 HTML。基本导出不需要它。
 
 升级先备份底稿并保留旧目录，核对压缩包摘要，解压新版到另一目录，用虚构示例和底稿副本验证。失败则停止新版、重新启动旧版并打开原件。不要覆盖历史结论。安装异常请核对 MANIFEST.sha256 和 Python 版本。反馈请仅附软件版本、复现步骤及独立虚构输入。MIT 许可，署名及商标见 [NOTICE](NOTICE.md)。
+
+## 本机咨询报告（试验功能）
+
+先按上文准备本机 Ollama 及已下载的非云端模型，运行 python -B start/serve.py --ai --model 模型名。在工作簿点「本机咨询报告」。未启用时仍可手动自查。参阅[咨询报告与交付复核](references/consultation.md)。
+
+选择资料即开始本机分析，不自动下载模型。最多 8 份，共 6000 字。需能处理 32768 上下文和长结构化输出的模型及足够内存。可选择交付复核和证据复核，两项全选最多请求三次。模型可能排队、超时或无法完成，失败不自动重试。报告与年度表均为讨论稿，若部分行动暂缓则检查分项清单。手工工作簿不自动导入报告。导出前核对原件并妥善保管文件。使用本机模型前可断网验证。

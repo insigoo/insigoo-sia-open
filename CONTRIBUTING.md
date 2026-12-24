@@ -11,6 +11,12 @@
 3. **凭证安全。** 如果你用 AI agent 辅助贡献，GitHub token 只在本地使用，不要外传，不要写进日志或提交内容。不要把凭证、内部网络地址粘贴到 Issue、PR 或任何公开文本。凭证一旦泄露，请立即撤销并更换。
 4. **署名规范。** 每个 commit 必须包含 DCO 签署行：`Signed-off-by: 姓名 <邮箱>`。用 `git commit -s` 可自动生成。每一份贡献都应被追溯和承认。
 
+## 先提 Issue，再提交改动
+
+阅读[开发框架](development/FRAMEWORK.md)和[社区审核流程](development/REVIEW.md)。使用 SIA 问题与建议表单。报告问题无需写代码。请只提交独立虚构的复现步骤。安全问题请通过维护者私密渠道联系，勿公开披露细节。
+
+产品改动须由维护者先在目标基线登记逐文件任务单，分支名使用 ai/任务号，无论由人或 AI 编写。任务单的 issue 字段必须是本仓库 Issue 编号（正整数）。普通文档、流程和保护规则走独立提案分支。不得自行批准任务，也不得把护栏改动与产品改动混在一起。
+
 ## 提交流程
 
 1. Fork 本仓库，从 `main` 建分支。
@@ -35,3 +41,5 @@ Please also read our [Code of Conduct](CODE_OF_CONDUCT.md).
 ## Public test fixtures
 
 Use only independently invented examples. Keep real and de-identified test cases, drafts, screenshots, embedded reports and evidence outside public repositories and release archives.
+
+**贡献检查状态**　Issue 表单和 PR 模板已提供。当前仓库尚未启用自动检查，请先按开发框架在本地运行检查，并由维护者人工复核。工作流样例见 development/workflow-examples，社区 ZIP 中也附有相应配置。

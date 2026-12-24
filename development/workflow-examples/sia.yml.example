@@ -1,0 +1,44 @@
+name: SIA baseline
+on: [pull_request, push]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: candidate
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        if: github.event_name == 'pull_request'
+        with:
+          path: trusted
+          ref: ${{ github.event.pull_request.base.sha }}
+          persist-credentials: false
+      - name: Require authorized scope for product changes
+        if: github.event_name == 'pull_request'
+        env:
+          BRANCH: ${{ github.head_ref }}
+        run: |
+          set -eu
+          if ! test -f trusted/development/check.py; then
+            echo "Bootstrap only. Independent review required."
+            exit 0
+          fi
+          if [[ "$BRANCH" != ai/* ]]; then
+            python3 -B trusted/development/review_scope.py candidate
+            exit 0
+          fi
+          id="${BRANCH#ai/}"
+          [[ "$id" =~ ^[a-zA-Z0-9_-]+$ ]]
+          python3 -B trusted/development/check.py --candidate candidate --ticket "trusted/development/tasks/$id.json"
+      - name: Check existing functionality
+        run: |
+          set -eu
+          if test -f trusted/development/check.py; then
+            python3 -B trusted/development/check.py --verify-tree candidate
+          fi
+          python3 -B candidate/development/check.py
+          python3 -B candidate/development/negative.py

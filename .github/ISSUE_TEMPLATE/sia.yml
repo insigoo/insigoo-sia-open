@@ -1,0 +1,41 @@
+name: SIA 问题与建议
+description: 提交缺陷、改进建议、方法或文档提案
+body:
+  - type: markdown
+    attributes:
+      value: 先读仓库的 CONTRIBUTING.md 和 development/FRAMEWORK.md。请勿粘贴实际项目或其改写、截图、个人信息和凭证。安全问题请走私密渠道。
+  - type: textarea
+    id: scope
+    attributes:
+      label: 产品和模块
+      description: 说明入口、版本和涉及的 ToC、L1、L2、L3、D 或公共功能。
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: 现状与复现
+      description: 写出实际步骤和观察。建议类请描述谁遇到什么困难，不必会写代码。
+    validations:
+      required: true
+  - type: textarea
+    id: goal
+    attributes:
+      label: 预期行为
+      description: 说明应该保留什么，以及你希望改变什么。
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: 验收办法
+      description: 使用独立虚构例子说明怎样判断修好了。文档改动请说明如何核对。
+    validations:
+      required: true
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: 公开范围
+      options:
+        - label: 仅使用独立虚构示例或不含案例，未附真实资料及衍生内容或凭证
+          required: true

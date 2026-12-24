@@ -1,0 +1,100 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SIA · 项目咨询报告</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#183a36;background:#f6f5ef;font:16px/1.8 "Microsoft YaHei",sans-serif}main{max-width:880px;margin:auto;padding:5vw 20px}header,section:not(:empty){background:white;padding:clamp(16px,5vw,50px);border-radius:16px;margin-bottom:24px}h1{font-size:clamp(26px,4vw,36px);line-height:1.35}h2{border-top:2px solid #166357;padding-top:16px;margin-top:36px;font-size:22px}h3{margin:4px 0;line-height:1.6}aside,.bridge{background:#edf5ee;padding:14px 18px;border-left:3px solid #157261}article{padding:18px 0;border-bottom:1px solid #dfe7df;break-inside:avoid}small,b{color:#246458}p{white-space:pre-wrap}section{overflow-wrap:anywhere}button,.pick{border:0;background:#105a50;color:white;font:inherit;border-radius:8px;display:inline-block;padding:10px 18px;margin:6px 6px 6px 0;cursor:pointer}button:disabled{opacity:.5}#status{color:#954113}#files{max-width:100%}#files::file-selector-button{background:#105a50;color:white;padding:14px 20px;border:0;border-radius:8px;cursor:pointer}#report:empty{display:none}@page{size:A4;margin:16mm}@media print{body{background:white;font-size:11pt}main,section:not(:empty){padding:0}header,nav{display:none}h2,h3{break-after:avoid}article{padding:8px 0}*{print-color-adjust:exact}}.path{border-left:2px solid #96bcaf;padding-left:22px;position:relative}.path:before{content:'';background:#146253;border-radius:50%;width:12px;height:12px;position:absolute;left:-7px;top:27px}.path h3{color:#145c50}h1{overflow-wrap:anywhere}@media print{.path:before{top:15px}p{orphans:3;widows:3}}.fork,.matrix,.chart{margin:22px 0;break-inside:avoid}
+.forkTitle{display:block;width:fit-content;margin:auto;padding:6px 20px;background:#144e47;color:white;border-radius:6px;text-align:center}
+.forkTitle:after{content:"";display:block}
+.lanes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(265px,100%),1fr));gap:16px;padding-top:24px;position:relative}
+.lanes:before{content:"";position:absolute;top:0;left:50%;height:13px;border-left:2px solid #578e83}
+.lane{position:relative;border:1px solid #accbc2;background:#f6faf8;padding:15px;border-radius:10px;font-size:15px;line-height:1.55}
+.lane:before{content:"";position:absolute;bottom:100%;height:12px;width:calc(50% + 10px);border-top:2px solid #578e83;left:50%;border-left:2px solid #578e83}
+.lane+.lane:before{left:auto;right:50%;border-left:none;border-right:2px solid #578e83}
+.lane:only-child:before{width:0}
+.step,.hypothesis{padding:10px 12px;background:white;border-radius:6px}
+.step{position:relative;margin:20px 0 0;border-left:3px solid #408576}
+.step+.step:before{content:"↓";position:absolute;top:-23px;left:48%;color:#29675b}
+.hypothesis{margin:12px 0;background:#fff3dc}
+.hypothesis b,.uncertain{color:#865413}
+.hypothesis div+b{display:block;margin-top:8px}
+.sources{display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin:5px 0}
+.sources a{min-width:24px;text-align:center;border-radius:5px;background:#e4efee;color:#16524a;font-size:14px;text-decoration:none;padding:1px 3px}
+.matrix table{width:100%;border-collapse:collapse;table-layout:fixed;margin-top:12px;font-size:14px;line-height:1.55}
+.matrix th,.matrix td{padding:9px 7px;text-align:left;border-bottom:1px solid #dae7e2}
+.matrix th{background:#154f47;color:white}
+.matrix th:nth-child(1){width:49%}.matrix th:nth-child(2){width:20%}
+.matrix a{color:#164d46;text-underline-offset:3px}
+.matrix .sources small{display:none}.good{color:#0a6658}.fail{color:#a03928}
+:target{background:#fff1cf;scroll-margin:20px}
+.chart{padding:14px;border:1px solid #cfdfd8;border-radius:9px}
+.legend{display:flex;justify-content:space-between;flex-wrap:wrap;font-size:14px}
+.track{background:#e5eceb;position:relative;height:16px;margin:9px 0}
+.filled,.range,.threshold{position:absolute;height:100%}.filled{background:#196b60}
+.range{background:repeating-linear-gradient(120deg,#ffdfa5 0 5px,#be8032 5px 7px)}
+.threshold{border-left:3px solid #17282c;height:28px;top:-6px;transform:translateX(-1px)}
+@media screen and (max-width:680px){.lanes{grid-template-columns:1fr}.lane:before,.lanes:before{display:none}.lanes{padding-top:12px;border-left:2px solid #578e83;padding-left:9px}.matrix td,.matrix th{padding:6px 3px}.matrix table{font-size:13px}.sources a{min-width:20px}.lane{padding:10px}}
+@media print{.lane,.matrix table,.sources a{font-size:9pt}.lanes{grid-template-columns:1fr 1fr}.lane{padding:10px}.step,.hypothesis{padding:7px}.matrix th,.matrix td{padding:5px}.matrix a{text-decoration:none}.chart{margin:8px 0;padding:9px}.matrix,.fork{margin:12px 0}:target{background:transparent}body{line-height:1.55}h2{margin-top:20px}p{margin:9px 0}}
+@media print{h2,h3,h2+*,h2+p+*,#report>b{break-after:avoid}h2{break-before:auto}#report>h2:nth-of-type(3),#report>h2:nth-of-type(4),#report>h2:nth-of-type(6){break-before:page}.matrix{break-inside:avoid}#report>p[id^="quote-"]{break-inside:avoid}#report>h2:nth-of-type(6)~p{font-size:10pt}}.roadmap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:18px 0;break-inside:avoid}
+.roadmap>div{background:#edf5ee;border-top:3px solid #286a5d;padding:16px}
+.roadmap p{margin:6px 0}.roadmap a{color:#185448;margin-right:12px}
+.planrow{display:grid;grid-template-columns:6em 1fr;padding:9px 0;border-bottom:1px solid #dfe7df}
+.gates{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:15px 0}
+.gates>div{background:#ecf5f1;padding:12px}.gates>div+div{background:#fff3dc}.gates>div+div b{color:#865413}
+.workplan{margin-top:16px;border-top:2px solid #246458}
+@media screen and (max-width:620px){.gates,.roadmap,.planrow{grid-template-columns:1fr}}
+@media print{.workplan{font-size:10pt;line-height:1.55}.roadmap{font-size:10pt}.planrow{padding:6px 0}.gates{margin:8px 0}.workplan h3{margin:6px 0}#report>h2:nth-of-type(5){break-before:page}}
+ .methodTitle{color:#145c50;padding-top:24px;margin-top:16px;border-top:2px solid #6b9a91;break-after:avoid}
+.methodRow{display:grid;grid-template-columns:29% 1fr;gap:12px;padding:12px 0;border-bottom:1px solid #cfe0dd;font-size:15px;break-inside:avoid}
+.methodState{color:#865413}.gov{table-layout:fixed;width:100%;border-collapse:collapse;font-size:14px;margin:12px 0}
+.gov th,.gov td{text-align:left;padding:7px;border-bottom:1px solid #cfe0dd}.gov th{background:#154f47;color:white}.gov th:last-child{width:37%}.gov .sources small{display:none}.gov tr{break-inside:avoid}
+@media screen and (max-width:520px){.methodRow{display:block}.gov td,.gov th{padding:4px}.gov{font-size:13px}}
+@media print{.methodRow,.gov{font-size:9.5pt}.methodTitle:first-child{break-before:page}.methodTitle+*{break-after:avoid}.methodRow{padding:8px 0}}
+
+[hidden]{display:none!important}
+
+.design{margin:22px 0;padding:20px;border:1px solid #95b9ac;border-radius:12px;overflow-wrap:anywhere}
+.design h3{margin:6px 0;font-size:1.35em}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
+.choices>div{background:#e2f1e9;padding:14px;border-top:3px solid #185c51}
+.choices>div+div{background:#f8f3e7;border-color:#976128}
+.design>a{display:inline-block;margin-top:12px}
+@media screen and (max-width:620px){.design{padding:12px}.choices{grid-template-columns:1fr}}
+@media print{.design{font-size:10pt;line-height:1.55;break-inside:avoid;padding:12px;margin:8px 0}.choices>div{padding:8px}.design .planrow{break-inside:avoid}.design p{margin:5px 0}}
+
+@media screen{main{max-width:970px;padding:32px 20px}header{padding:clamp(18px,4vw,38px)}header h1{margin:.35em 0}header p{margin:.6em 0}header{line-height:1.6}}
+#options{margin:20px 0 12px;border:0;padding:0;min-width:0}
+#options legend{font-weight:700;padding:0;margin-bottom:10px}
+.modes{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.mode{display:flex;flex-direction:column;align-items:stretch;text-align:left;margin:0;padding:16px 15px;background:#fff;color:#193b35;border:1px solid #bdcec9;line-height:1.5;border-radius:12px}
+.mode:hover{border-color:#127562}
+.mode[aria-pressed=true]{background:#edf7f1;box-shadow:inset 0 0 0 1px #146754;border-color:#146754}
+.mode strong{font-size:18px;display:flex;align-items:center;justify-content:space-between}
+.mode strong:after{content:'';width:15px;height:15px;border:1px solid #7f9c94;border-radius:50%}
+.mode[aria-pressed=true] strong:after{background:#136953;border-color:#136953;box-shadow:inset 0 0 0 3px #edf7f1}
+.mode span{font-size:14px;flex:1;margin:7px 0 12px;color:#38534e}
+.mode small{font-size:13px;font-weight:700}
+.fine{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;font-size:14px;margin-top:14px}
+.fine select{font:inherit;border:1px solid #a3b9b2;background:white;color:inherit;border-radius:6px;padding:5px;max-width:100%}
+.fine input{accent-color:#126251;vertical-align:middle;width:16px;height:16px}
+#estimate{display:block;margin:10px 0;color:#12584b;font-weight:bold}
+.upload{background:#f5f6f1;border-radius:12px;padding:16px}
+.upload p,header details{font-size:14px}
+#files{display:block;margin-top:10px;font:inherit;font-size:14px;width:100%}
+#status:not(:empty){margin:14px 0;font-weight:700}
+header summary{cursor:pointer;color:#24574c}
+@media(max-width:680px){main{padding:10px}.modes{grid-template-columns:1fr;gap:8px}.mode{padding:11px 12px}.mode span{margin:4px 0}.fine{gap:7px 14px}.fine label:first-child{width:100%}.fine select{max-width:72%}header h1{font-size:24px}}
+header h1{text-wrap:balance}
+.fileChoice{position:relative;display:inline-block;color:white;background:#105a50;font-size:16px;padding:11px 20px;border-radius:8px;cursor:pointer;max-width:100%}
+.fileChoice:focus-within{outline:3px solid #d18e34;outline-offset:3px}
+.fileChoice:has(:disabled){opacity:.55}
+.fileChoice #files{position:absolute;inset:0;height:100%;opacity:0;cursor:pointer;margin:0}
+@media(max-width:680px){.upload{padding:12px}#estimate{font-size:14px;margin:4px 0}.mode{padding:10px}.mode strong{font-size:16px}.mode span{font-size:13px}.mode small{font-size:12px}header>p{font-size:14px}header h1{font-size:23px}#options{margin-top:12px}.fine{margin-top:10px}}
+</style>
+<main><header><a href="../workbook/index.html">回到离线工作簿</a><h1>本机咨询报告</h1>
+<p>用项目计划和执行记录复盘目标、核对改变、比较下一年的做法。请先自行脱敏。自动检查可能遗漏姓名和小群体。</p>
+<aside id="mode">本机模型未启用。可回工作簿手工自查，或按说明用 --ai 启动本机模型。</aside>
+<p>限同一项目 8 份以内，共 6000 字。支持 DOCX、文字 PDF、XLSX、TXT、MD、CSV。复杂表格和扫描页请先核对。</p>
+<p><label><input id="audit" type="checkbox"> 交付前复核初稿和行动建议</label></p>
+<p><label><input id="deep" type="checkbox"> 另行核查证据与组织治理</label></p>
+<input disabled id="files" type="file" multiple accept=".txt,.md,.csv,.docx,.xlsx,.pdf" aria-label="选择文件并在本机分析"><div id="status" role="status"></div></header>
+<nav hidden><button id="download">保存报告</button><button id="tasks" hidden>下载年度行动表</button><button id="partialTasks" hidden>下载分项清单</button><button id="print">打印 / PDF</button><button id="clear">清空</button></nav>
+<section id="report"></section></main><script src="../workbook/privacy.js"></script><script src="report.js"></script><script src="consult.js"></script></html>
+
