@@ -1,0 +1,12 @@
+{
+  "base": "67b958b28577f5db9b5493313f5632190cc4d601404426f7e06cad6c5a2f201b",
+  "goal": "Clarify DPG privacy and harm disclosures for community edition",
+  "products": [
+    "community"
+  ],
+  "paths": [
+    "dpg/privacy-and-laws.md",
+    "dpg/do-no-harm.md"
+  ],
+  "issue": 1
+}
