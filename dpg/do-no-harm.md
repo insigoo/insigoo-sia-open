@@ -6,7 +6,7 @@ insigoo-sia is an evaluation tool. It can do harm if its outputs are mistaken fo
 
 ### Does the solution collect, store or distribute PII?
 
-**The package itself does not.** insigoo-sia is a set of files with no server, no account system and no telemetry. The repository contains no personal data.
+The Community Edition requires no central account. An operator can import text, store local exports and optionally send extracted text to a chosen provider. Names may enter free text or be deliberately reviewed in authorised D0 checks. See [data flows and deletion](privacy-and-laws.md).
 
 **Users can meet personal data while assessing a project.** The types are listed below, with the safeguards.
 
@@ -23,7 +23,7 @@ insigoo-sia is an evaluation tool. It can do harm if its outputs are mistaken fo
 - **Consent and minimisation.** The D0 rules require informed consent and limit processing to what is necessary. Data minimisation is stated as a mandatory rule, not a recommendation.
 - **Governance of any stored data.** Where personal data is stored, the rules require de-identification, a retention period and access approval.
 - **No personal data in the repository.** Issues and pull requests are reviewed by the maintainer. Contributors must not submit personal data, and the guide asks them to check before submitting.
-- **Nothing is sent anywhere.** The package makes no network request.
+- **External processing is optional.** Local operation needs no cloud provider. Explicit cloud startup and request confirmation permit transmission of extracted text. Remove identifiers first and keep identifiable D0 records local.
 
 Details: [`privacy-and-laws.md`](privacy-and-laws.md), [`references/d0-kyc-fields.md`](../references/d0-kyc-fields.md), [`references/adverse-media-guide.md`](../references/adverse-media-guide.md).
 
@@ -31,7 +31,7 @@ Details: [`privacy-and-laws.md`](privacy-and-laws.md), [`references/d0-kyc-field
 
 ### Does the solution collect, store or distribute content?
 
-**The package does not host or distribute user content.** It has no platform on which users publish anything. The content of the repository (methodology documents, rubrics, templates) is written and maintained by the owner.
+Operators can import records and export reports. There is no public publishing feed or automatic moderation. Exclude unlawful material, review outputs before sharing, restrict access and address affected copies under the operator’s retention procedures. Repository moderation is separate.
 
 **Projects that users assess often contain content about vulnerable people.** The tool asks the assessor to focus on the design of the programme and on what is disclosed, and the contribution guide forbids contributing project material that is not de-identified.
 
@@ -48,7 +48,7 @@ Details: [`privacy-and-laws.md`](privacy-and-laws.md), [`references/d0-kyc-field
 
 ### Does the solution enable interaction between users?
 
-**The only channel is the public issue tracker and pull requests on GitHub.** The package has no chat, forum or messaging feature, and users do not interact with each other through the tool.
+The application has no built-in messaging or forum. Contributors interact through GitHub issues and pull requests under the [contribution rules](../CONTRIBUTING.md) and [development framework](../development/FRAMEWORK.md). Use only independently fictional examples. Never post real cases, rewritten extracts or screenshots.
 
 ### Protection against harassment
 

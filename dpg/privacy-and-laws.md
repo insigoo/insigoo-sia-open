@@ -4,11 +4,11 @@ This page describes what data insigoo-sia handles, what it does not handle, and 
 
 ## Summary
 
-The community workbook runs locally. Its optional inference preview uses an explicitly started loopback model. Files exported by the user can contain sensitive quotations and are unencrypted. The Skill uses the host model, which may process data off device. Confirm authority and data handling before opening any attachment. Never use sensitive material in public feedback.
+This page covers the standalone Community Edition. Hosted websites and the Skill host have separate data flows. No maintainer account is required. Operators control local inputs, exports and optional model configuration.
 
 ## 3. Personal data that users may process
 
-insigoo-sia does not collect personal data, but the documents that users assess with it can contain personal data. We distinguish three situations.
+Routine project assessment needs no personal identifiers. Free text can contain them, and D0 may deliberately process limited organiser information under the rules below. The software does not enforce minimisation across arbitrary documents.
 
 ### 3.1 Beneficiary stories in project documents
 
@@ -38,11 +38,17 @@ See [`references/d0-kyc-fields.md`](../references/d0-kyc-fields.md) and [`refere
 
 ### 3.3 Data processed by the AI assistant
 
-When a user gives a document to an AI assistant, the assistant and its provider process that document under their own privacy policy. insigoo-sia does not control this and receives nothing from it. The README tells users that the tool is designed to be used offline with a local model if they need to keep documents on their own machine.
+The [operating guide](../start/FULL-USAGE.md) describes three paths.
+
+- Manual use needs no external model. A local service can extract documents and may create temporary files. Inspect temporary storage after interrupted runs.
+- Local model mode uses a local endpoint. A local failure does not trigger cloud analysis.
+- Cloud mode requires explicit startup and confirmation before sending extracted text to the configured provider. Remove identifiers first. Keep identifiable D0 records local. Check recipient, authority, retention and deletion terms before confirming. Operator confirmation cannot replace consent from the people concerned.
 
 ## 4. Local service
 
-Keep the server bound to loopback. Close it after use and delete unneeded downloads or copies according to the retention agreement.
+Keep the server bound to loopback. Restrict access to the device. Workbook exports and reports can retain quotations in plaintext. Set a retention period and protect the files. Clearing a page does not erase downloads, backups or provider copies.
+
+For access, correction or deletion, contact the organisation running the assessment. It should verify the request, locate affected records, correct or delete authorised copies, check backups and any provider obligations, and communicate the outcome. Maintainers cannot remotely erase a local installation. For repository incidents, email insigoo@insigoo.cn without attaching records.
 
 ## 5. Applicable laws
 
@@ -54,13 +60,13 @@ The owner of insigoo-sia, 因思阁 insigoo (广州市因思阁咨询有限公�
 | Data Security Law of the People's Republic of China (2021) | Governs the security of data processing activities, including data classification and security measures for any database a user operates |
 | Cybersecurity Law of the People's Republic of China (2017) | Governs network operation security, relevant to users who operate the optional REST server |
 
-insigoo-sia is distributed as files and does not operate a service of its own. Users who operate the optional server, or who store personal data obtained in an assessment, are responsible for their own compliance.
+Operators must assess the requirements for their own jurisdiction and deployment, including any third-party transfers. These references do not certify compliance.
 
 We have not sought an external legal opinion on this page.
 
 ## 6. What users should do
 
-1. Remove names and identifying details from project documents before giving them to an AI assistant, unless the assistant is bound by an appropriate agreement.
+1. Remove names and identifying details before model processing. Do not send sensitive materials to external providers.
 2. When applying D0, inform the people concerned, collect only what is needed, and keep a record of consent.
 3. Do not paste personal data, credentials or internal network addresses into issues or pull requests in this repository.
 4. If you operate the optional server, use a read-only account and keep it off the public internet.
